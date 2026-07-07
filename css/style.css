@@ -1,0 +1,289 @@
+/* =============================================================
+   Internet-Führerschein – Gestaltung
+   Kindgerecht: große Klickflächen, klare Farben, runde Formen.
+   ============================================================= */
+
+:root {
+  --bg: #fdf6e9;
+  --bg-accent: #ffe9c7;
+  --card: #ffffff;
+  --ink: #35301f;
+  --ink-soft: #7a6f56;
+  --primary: #f07f2d;      /* Fuchs-Orange */
+  --primary-dark: #d96a1b;
+  --blue: #3d8bff;
+  --green: #2fa866;
+  --green-soft: #e3f6ec;
+  --red: #e5484d;
+  --red-soft: #fdeaea;
+  --yellow: #ffd166;
+  --yellow-soft: #fff6dd;
+  --gold: #e8b62c;
+  --radius: 20px;
+  --shadow: 0 4px 14px rgba(90, 60, 20, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Comic Sans MS", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, var(--bg-accent) 0%, var(--bg) 320px);
+  color: var(--ink);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+
+h1 { font-size: 1.7rem; margin: 0.4em 0; }
+h2 { font-size: 1.25rem; margin: 1em 0 0.4em; }
+small { color: var(--ink-soft); }
+
+.lead { color: var(--ink-soft); font-size: 1.05rem; margin: 0.2em 0 0.8em; }
+.hint { background: var(--yellow-soft); border-radius: 12px; padding: 8px 12px; font-size: 0.92rem; color: var(--ink-soft); }
+.content-text { font-size: 1.08rem; }
+
+/* ---------- Karten ---------- */
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 20px;
+  margin: 14px 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  font-family: inherit;
+  font-size: 1rem;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.15s;
+  min-height: 48px;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary { background: var(--primary); color: #fff; font-weight: 700; box-shadow: 0 3px 0 var(--primary-dark); }
+.btn-primary:not(:disabled):hover { background: var(--primary-dark); }
+.btn-big { font-size: 1.15rem; padding: 14px 28px; width: 100%; margin-top: 10px; }
+.btn-ghost { background: transparent; color: var(--ink-soft); border: 2px solid #e5dcc8; }
+.btn-ghost:hover { background: #fff; }
+.btn-small { min-height: 38px; padding: 6px 14px; font-size: 0.9rem; }
+.btn-gold { background: linear-gradient(180deg, #ffd76b, var(--gold)); color: #5c4400; font-weight: 800; box-shadow: 0 3px 0 #b8880e; }
+.btn-danger { background: var(--red-soft); color: var(--red); border: 2px solid var(--red); margin-top: 10px; }
+
+/* ---------- Setup ---------- */
+
+.setup-card { text-align: center; margin-top: 30px; }
+.setup-hero .mascot { font-size: 72px; display: inline-block; animation: bounce 1.6s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+.field-label { font-weight: 700; display: block; margin: 18px 0 6px; text-align: left; }
+#name-input {
+  width: 100%; font-size: 1.2rem; font-family: inherit;
+  padding: 12px 16px; border-radius: 14px; border: 2px solid #e5dcc8;
+  outline-color: var(--primary);
+}
+
+.avatar-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0; }
+.avatar-btn {
+  font-size: 30px; padding: 8px 0; border-radius: 14px; cursor: pointer;
+  border: 3px solid transparent; background: var(--bg);
+  transition: transform 0.1s;
+}
+.avatar-btn:hover { transform: scale(1.1); }
+.avatar-btn.selected { border-color: var(--primary); background: var(--yellow-soft); transform: scale(1.12); }
+
+/* ---------- Startseite / Lernstraße ---------- */
+
+.home-head { margin-bottom: 10px; }
+.home-hello { display: flex; align-items: center; gap: 14px; }
+.home-hello .mascot { font-size: 54px; }
+.avatar-inline { font-size: 1.4rem; }
+
+.progress-wrap { margin: 12px 0; }
+.progress-bar {
+  background: #f0e6d2; border-radius: 99px; height: 18px; overflow: hidden;
+}
+.progress-bar.slim { height: 10px; margin: 8px 0 4px; }
+.progress-fill {
+  background: linear-gradient(90deg, var(--yellow), var(--primary));
+  height: 100%; border-radius: 99px; transition: width 0.4s;
+}
+.progress-text { font-size: 0.9rem; color: var(--ink-soft); }
+
+.chest { background: var(--yellow-soft); border-radius: var(--radius); padding: 12px 16px; margin: 12px 0; }
+.chest summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+.rules-list { padding-left: 6px; list-style: none; margin: 10px 0 4px; }
+.rules-list li { margin: 8px 0; background: #fff; border-radius: 12px; padding: 8px 12px; box-shadow: var(--shadow); }
+.rules-list li.empty { box-shadow: none; background: transparent; color: var(--ink-soft); }
+
+.road { display: flex; flex-direction: column; gap: 0; margin-top: 10px; }
+.station {
+  display: flex; align-items: center; gap: 14px; text-align: left;
+  font-family: inherit; font-size: 1rem; color: var(--ink);
+  background: var(--card); border: none; border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 14px 16px; margin: 7px 0;
+  cursor: pointer; position: relative;
+  transition: transform 0.1s;
+}
+.station:not(:disabled):hover { transform: translateX(4px); }
+.station.locked { opacity: 0.55; cursor: not-allowed; background: #f6efe0; box-shadow: none; }
+.station.done { background: var(--green-soft); }
+.station.exam-open { background: linear-gradient(90deg, #fff6dd, #ffe9b3); }
+
+.station-num {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.station.done .station-num { background: var(--green); }
+.station.locked .station-num { background: #c9bfa8; }
+.station-icon { font-size: 30px; flex: none; }
+.station-text { flex: 1; display: flex; flex-direction: column; }
+.station-text small { font-size: 0.85rem; }
+.station-resume { font-size: 0.8rem; color: var(--primary-dark); font-weight: 700; }
+.station-go { color: var(--primary-dark); font-weight: 800; white-space: nowrap; }
+.station-badge { font-weight: 700; color: var(--green); white-space: nowrap; }
+.station-lock { font-size: 1.2rem; }
+
+.home-foot { margin-top: 18px; text-align: center; }
+
+/* ---------- Etappen-Player ---------- */
+
+.module-head { margin-bottom: 4px; }
+.module-title { font-size: 1.15rem; margin-top: 10px; }
+.step-count { font-size: 0.85rem; color: var(--ink-soft); }
+
+.speaker .mascot { font-size: 44px; }
+.info-card h2 { margin-top: 0.3em; }
+
+.tip-box {
+  background: var(--yellow-soft); border-left: 5px solid var(--yellow);
+  border-radius: 10px; padding: 10px 14px; margin-top: 14px; font-size: 0.95rem;
+}
+
+.question { margin-top: 0; }
+
+.options { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.option {
+  font-family: inherit; font-size: 1.02rem; text-align: left;
+  background: var(--bg); color: var(--ink);
+  border: 2px solid #e5dcc8; border-radius: 14px;
+  padding: 12px 16px; cursor: pointer; min-height: 48px;
+  transition: transform 0.08s, border-color 0.1s;
+}
+.option:not(:disabled):hover { border-color: var(--primary); transform: translateX(3px); }
+.option:disabled { cursor: default; opacity: 0.85; }
+.option.correct { background: var(--green-soft); border-color: var(--green); font-weight: 700; opacity: 1; }
+.option.wrong { background: var(--red-soft); border-color: var(--red); opacity: 1; }
+.option.okish { background: var(--yellow-soft); border-color: var(--yellow); opacity: 1; }
+
+.explain {
+  background: var(--green-soft); border-radius: 12px;
+  padding: 12px 14px; margin-top: 10px; font-size: 1rem;
+}
+
+/* Stimmt/Stimmt-nicht & Sortieren */
+.tf-row { border-top: 2px dashed #f0e6d2; padding: 12px 0; }
+.tf-row:first-of-type { border-top: none; }
+.tf-text { margin: 0 0 8px; font-size: 1.05rem; }
+.tf-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.tf-btn { flex: 1; min-width: 130px; text-align: center; }
+
+/* Szenario-Chat */
+.chat { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 16px; }
+.bubble {
+  max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 1.02rem;
+  box-shadow: var(--shadow);
+}
+.bubble.them { background: #eef3ff; border-bottom-left-radius: 4px; align-self: flex-start; }
+.bubble.me { background: var(--green-soft); border-bottom-right-radius: 4px; align-self: flex-end; }
+
+.together-card { background: linear-gradient(180deg, #fff, var(--yellow-soft)); }
+
+.rule-card { text-align: center; background: linear-gradient(180deg, #fff, #fdf3d7); border: 3px solid var(--gold); }
+.rule-scroll { font-size: 54px; }
+.rule-text { font-size: 1.25rem; font-weight: 800; color: #7a5b00; }
+
+.step-nav { margin: 16px 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- Abzeichen & Prüfung ---------- */
+
+.award-card, .exam-card { text-align: center; margin-top: 30px; }
+.award-emoji { font-size: 84px; animation: pop 0.5s; }
+@keyframes pop { 0% { transform: scale(0); } 80% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.award-name { font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); }
+
+/* Konfetti */
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 99; }
+.confetti span {
+  position: absolute; top: -40px;
+  animation: fall 3.2s linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0.6; }
+}
+
+/* ---------- Urkunde ---------- */
+
+.cert-actions { display: flex; justify-content: space-between; gap: 10px; margin: 10px 0; }
+
+.certificate {
+  background: #fffdf5;
+  border: 6px double var(--gold);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 10px;
+}
+.cert-inner { border: 2px solid #f0dfae; border-radius: 8px; padding: 26px 20px; text-align: center; }
+.cert-top { font-size: 48px; }
+.cert-title { font-size: 2rem; color: #7a5b00; letter-spacing: 1px; margin: 6px 0; }
+.cert-sub { color: var(--ink-soft); margin: 4px 0 10px; }
+.cert-avatar { font-size: 64px; }
+.cert-name { font-size: 1.8rem; font-weight: 800; margin: 6px 0; border-bottom: 3px solid var(--gold); display: inline-block; padding: 0 24px 4px; }
+.cert-text { font-size: 1.02rem; margin: 14px 0; }
+.cert-badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0; }
+.cert-badge { display: flex; flex-direction: column; align-items: center; font-size: 26px; width: 76px; }
+.cert-badge small { font-size: 0.62rem; color: var(--ink-soft); }
+.cert-date { color: var(--ink-soft); font-size: 0.9rem; }
+.cert-sign { display: flex; justify-content: space-around; gap: 20px; margin-top: 30px; font-size: 0.85rem; color: var(--ink-soft); }
+.cert-sign > div { flex: 1; max-width: 220px; }
+.sign-line { border-bottom: 2px solid var(--ink-soft); height: 34px; margin-bottom: 6px; }
+
+/* ---------- Eltern-Ecke ---------- */
+
+.parents-card .content-text { font-size: 1rem; }
+.parent-module { background: var(--bg); border-radius: 12px; padding: 10px 14px; margin: 8px 0; }
+.parent-module summary { cursor: pointer; font-weight: 700; }
+.toggle-row { display: flex; align-items: center; gap: 10px; font-size: 1rem; margin: 10px 0; cursor: pointer; }
+.toggle-row input { width: 22px; height: 22px; }
+
+/* ---------- Druck: nur die Urkunde ---------- */
+
+@media print {
+  body { background: #fff; }
+  .no-print, .cert-actions { display: none !important; }
+  #app { max-width: none; padding: 0; }
+  .certificate { box-shadow: none; page-break-inside: avoid; }
+}
+
+/* ---------- Kleine Bildschirme ---------- */
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.4rem; }
+  .avatar-grid { grid-template-columns: repeat(4, 1fr); }
+  .cert-sign { flex-direction: column; align-items: center; }
+}

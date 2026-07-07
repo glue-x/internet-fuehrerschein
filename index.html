@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internet-Führerschein 🦊</title>
+  <meta name="description" content="Interaktive Lernanwendung: Kinder ab 7 Jahren erarbeiten gemeinsam mit einem Erwachsenen ihren Internet-Führerschein – offline, ohne Server, ohne Datensammeln.">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Favicon ohne Bilddatei – funktioniert auch offline unter file:// -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦊</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <noscript>
+      <p style="max-width:600px;margin:40px auto;font-family:sans-serif">
+        Diese Lernanwendung braucht JavaScript. Bitte aktiviere JavaScript in deinem Browser –
+        es werden trotzdem keine Daten ins Internet übertragen, alles läuft nur auf diesem Gerät.
+      </p>
+    </noscript>
+  </div>
+
+  <!-- Klassische Script-Tags (keine Module, kein fetch), damit ein
+       Doppelklick auf diese Datei reicht – siehe docs/ARCHITEKTUR.md -->
+  <script src="content/modules.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
